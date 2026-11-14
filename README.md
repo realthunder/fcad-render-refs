@@ -29,6 +29,9 @@ not failed, when this checkout is absent.
     chess-flat/  the same scene captured with FC_RENDER_TEST_BG=0: the
               environment lights the model but is not drawn, so the
               frame is the model. Behind "render-heavy".
+    <set>-metal-apple/  the same set on Metal on Apple silicon
+              (raster-metal-apple, raster-flat-metal-apple): what an
+              arm64 Mac runs against.
     <set>-metal/  the same set captured on the Metal backend
               (raster-metal, raster-flat-metal, chess-metal,
               chess-flat-metal). A golden is a picture of ONE backend:
@@ -54,6 +57,16 @@ compiling. The dump now waits for a complete frame, and both sets are
 restaged captures blessed the same way as the others. See
 `docs/RenderDebug.md` section 5.2a for the chase and what a lone
 divergent piece would mean now.
+
+`raster-metal-apple/` and `raster-flat-metal-apple/` are the raster
+pair blessed on Apple silicon (macOS 13.4, M2, vendor 0x106b device
+0x03f0) on 2026-11-14, restaged from the Intel Metal sets' sidecars. An
+arm64 Mac looks for `<set>-metal-apple` (tests/render/CMakeLists.txt).
+Against the Intel sets they diverge on 0.13% of the beauty pixels (max
+channel delta 26, mean 0.05 lit, 0.02 flat), all of them along the edge
+lines and a few under the sphere, with depth, normal, AO and shadow the
+same to 0.0002%: another GPU's rasteriser, not the engine. The chess
+pair has no Apple silicon set yet.
 
 The Metal sets were blessed on macOS 12 / Intel iGPU (vendor 0x8086
 device 0x1622): the raster pair on 2026-09-07, the chess pair the same
