@@ -1,15 +1,15 @@
 {
     "backend": "bgfx - Metal",
     "build": {
-        "revision": "43723 (Git)",
-        "version": "0.22"
+        "revision": "48336 (Git)",
+        "version": "2026.10"
     },
     "camera": "#Inventor V2.1 ascii\n\n\nOrthographicCamera {\n  viewportMapping ADJUST_CAMERA\n  position 25.393974 -25.393961 36.993965\n  orientation 0.74290603 0.30772206 0.59447277  1.2171158\n  nearDistance 1.6437175\n  farDistance 86.408257\n  aspectRatio 1\n  focalDistance 43.983635\n  height 87.96727\n\n}\n",
     "capture": {
         "file": "render-test-scene--iso--mode4.png",
         "mode": 4,
         "source": "renderer",
-        "time": "2026-09-07T20:13:59"
+        "time": "2026-11-18T08:43:59"
     },
     "device": "Metal / vendor 0x8086 device 0x1622",
     "devicePixelRatio": 1,
@@ -25,6 +25,7 @@
                 "UseBackgroundColorMid": false
             },
             "int": {
+                "AntiAliasing": 0,
                 "RenderCache": 3
             },
             "unsigned": {
@@ -112,7 +113,13 @@
         "Render_LightPosition": "Vector (0.0, 0.0, 0.0)",
         "Render_LightSpot": false,
         "Render_Matcap": false,
+        "Render_MatcapCurvature": "Mean",
+        "Render_MatcapCurvatureRange": 0.1,
+        "Render_MatcapDirection": "Vector (0.0, 0.0, 1.0)",
+        "Render_MatcapDraftAngle": 1,
+        "Render_MatcapFixed": false,
         "Render_MatcapPreset": "Studio",
+        "Render_MatcapStripes": 6,
         "Render_MatcapTint": 1,
         "Render_OutputTransform": "sRGB",
         "Render_PBR": true,
@@ -160,6 +167,7 @@
         ],
         "geometryPixels": 108191,
         "height": 608,
+        "nonFiniteChannels": 0,
         "width": 858
     },
     "viewportSize": [

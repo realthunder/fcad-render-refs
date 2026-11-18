@@ -154,8 +154,24 @@ theirs, and a second capture restaged from the new sets compares
 byte-exact at `--tol 0 --frac 0`. Only the beauty frame changed -- 0.13%
 of its pixels, max channel delta 26, all on creases; depth, normal, AO
 and shadow are byte-identical to the old sets. The sidecars gained the
-preferences recorded since (`AntiAliasing`, `Render_MatcapStripes`). The
-Metal sets were not re-blessed and still hold the old cavity shader.
+preferences recorded since (`AntiAliasing`, `Render_MatcapStripes`).
+
+`raster-metal` and `raster-flat-metal` followed on 2026-11-18, on the
+same Intel box that blessed them: restaged from their own 2026-09-07
+sets, a second capture restaged from the first blessed, and ctest green
+on both against the result. The same change as the OpenGL pair: beauty
+only, 0.129% of its pixels (2248), max channel delta 26; depth, normal,
+AO and shadow byte-identical. 2132 of those pixels are exactly the ones
+the OpenGL re-bless moved and 2228 lie within a pixel of one -- creases,
+the plate's front edges, the sphere's outline -- and the lit and flat
+legs move the same 2248.
+
+That was also most of the "Apple silicon" difference recorded above:
+the `-metal-apple` sets were captured with the new cavity shader and
+compared against Intel sets that still held the old one. Against the
+re-blessed Intel sets they pass `render-verify.sh diff` on all five
+stages at its default tolerance (beauty max delta 7, was 26); what is
+left is the device's rasteriser.
 
 ## Provenance of the current set
 
